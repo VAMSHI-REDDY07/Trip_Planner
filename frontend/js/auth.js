@@ -1,331 +1,261 @@
-/**
- * AgentVoyager - Authentication Logic
- * Form validation and Google OAuth authentication
- */
+// Google SVG Icon (for inline use)
+const GOOGLE_ICON_SVG = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+</svg>`;
 
-// Google OAuth Configuration
-// IMPORTANT: Replace this with your Google Client ID from Google Cloud Console
-// Get your Client ID at: https://console.cloud.google.com/apis/credentials
-const GOOGLE_CLIENT_ID = '526079676506-u54ujli6462f1f4imq36g8r45t21u9i4.apps.googleusercontent.com';
+// Store original button HTML
+let originalGoogleLoginHTML = null;
+let originalGoogleSignupHTML = null;
 
-// Google Identity Services callback
-function handleCredentialResponse(response) {
-    // Decode the JWT token to get user information
-    const credential = response.credential;
+// Utility Functions
+function showError(input, message) {
+    const formGroup = input.closest('.form-group');
+    const errorElement = formGroup.querySelector('.error-message');
     
-    // Decode JWT token (client-side decoding for display purposes)
-    // In production, you should verify this token on your backend
-    try {
-        const base64Url = credential.split('.')[1];
-        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-        const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
-            return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-        }).join(''));
-        
-        const userData = JSON.parse(jsonPayload);
-        
-        const googleUser = {
-            id: userData.sub,
-            provider: "google",
-            name: userData.name || (userData.given_name + ' ' + userData.family_name).trim(),
-            email: userData.email,
-            picture: userData.picture,
-            sub: userData.sub,
-            credential: credential // This should be sent to your backend for verification
-        };
-        
-        console.log("Google Authentication Success:", googleUser);
-        
-        // Store user session
-        const userSession = {
-            id: googleUser.id,
-            name: googleUser.name,
-            email: googleUser.email,
-            authProvider: 'google',
-            picture: googleUser.picture
-        };
-        
-        if (setUserSession(userSession)) {
-            // Redirect to planner page
-            window.location.href = 'planner.html';
-        } else {
-            alert('Error storing session. Please try again.');
-        }
-        
-    } catch (error) {
-        console.error('Error decoding Google credential:', error);
-        alert('Error processing Google authentication. Please try again.');
+    input.classList.add('error');
+    if (errorElement) {
+        errorElement.textContent = message;
+        errorElement.classList.add('show');
     }
 }
 
-// Initialize Google Identity Services
-function initializeGoogleSignIn() {
-    if (typeof google === 'undefined' || !google.accounts) {
-        console.error('Google Identity Services not loaded');
-        return;
+function clearError(input) {
+    const formGroup = input.closest('.form-group');
+    const errorElement = formGroup.querySelector('.error-message');
+    
+    input.classList.remove('error');
+    if (errorElement) {
+        errorElement.classList.remove('show');
     }
-    
-    // Check if Client ID is configured
-    if (GOOGLE_CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE.apps.googleusercontent.com') {
-        console.warn('Google Client ID not configured. Please set your Client ID in auth.js');
-        return;
-    }
-    
-    google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        callback: handleCredentialResponse
-    });
-    
-    // Render the button
-    const buttonContainer = document.getElementById('googleSignInButton');
-    if (buttonContainer) {
-        // Get the container width for proper button sizing
-        const containerWidth = buttonContainer.offsetWidth || 380;
-        
-        google.accounts.id.renderButton(
-            buttonContainer,
-            {
-                theme: 'outline',
-                size: 'large',
-                width: containerWidth,
-                text: 'signin_with',
-                locale: 'en',
-                shape: 'rectangular'
-            }
-        );
-    }
-    
-    // Optional: Enable one-tap sign-in
-    google.accounts.id.prompt();
 }
 
-// Handle Google Sign-In Button Click (fallback if button rendering fails)
+function validateEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+}
+
+// Mock Google Authentication
 function handleGoogleAuth() {
-    if (typeof google === 'undefined' || !google.accounts) {
-        alert('Google Identity Services not loaded. Please check your internet connection.');
-        return;
-    }
+    const mockGoogleUser = {
+        provider: "google",
+        name: "Demo User",
+        email: "demo@gmail.com"
+    };
     
-    if (GOOGLE_CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE.apps.googleusercontent.com') {
-        alert('Google Client ID not configured.\n\nPlease:\n1. Get a Client ID from Google Cloud Console\n2. Add it to auth.js\n3. Configure authorized JavaScript origins');
-        return;
-    }
+    console.log('Google Authentication (Mock):', JSON.stringify(mockGoogleUser, null, 2));
     
-    // Trigger Google Sign-In
-    google.accounts.oauth2.initTokenClient({
-        client_id: GOOGLE_CLIENT_ID,
-        scope: 'email profile',
-        callback: (tokenResponse) => {
-            // This is for OAuth2 token flow (alternative to Identity Services)
-            // For simplicity, we're using Identity Services instead
-            console.log('OAuth2 token received:', tokenResponse);
-        }
-    }).requestAccessToken();
-}
-
-// Form Validation
-function validateLoginForm() {
-    const email = document.getElementById('email').value.trim();
-    const password = document.getElementById('password').value;
-    
-    let isValid = true;
-    
-    // Reset error states
-    document.getElementById('email').classList.remove('error');
-    document.getElementById('password').classList.remove('error');
-    document.querySelectorAll('.error-message').forEach(el => {
-        el.classList.remove('show');
+    // Simulate authentication delay
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve(mockGoogleUser);
+        }, 500);
     });
-    
-    // Validate email
-    if (!email) {
-        showError('email', 'Email is required');
-        isValid = false;
-    } else if (!isValidEmail(email)) {
-        showError('email', 'Please enter a valid email address');
-        isValid = false;
-    }
-    
-    // Validate password
-    if (!password) {
-        showError('password', 'Password is required');
-        isValid = false;
-    }
-    
-    return isValid;
 }
 
-function validateSignupForm() {
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const password = document.getElementById('password').value;
-    const confirmPassword = document.getElementById('confirmPassword').value;
-    
-    let isValid = true;
-    
-    // Reset error states
-    document.querySelectorAll('.form-input').forEach(el => {
-        el.classList.remove('error');
-    });
-    document.querySelectorAll('.error-message').forEach(el => {
-        el.classList.remove('show');
-    });
-    
-    // Validate name
-    if (!name) {
-        showError('name', 'Name is required');
-        isValid = false;
-    } else if (name.length < 2) {
-        showError('name', 'Name must be at least 2 characters');
-        isValid = false;
-    }
-    
-    // Validate email
-    if (!email) {
-        showError('email', 'Email is required');
-        isValid = false;
-    } else if (!isValidEmail(email)) {
-        showError('email', 'Please enter a valid email address');
-        isValid = false;
-    }
-    
-    // Validate password
-    if (!password) {
-        showError('password', 'Password is required');
-        isValid = false;
-    } else if (password.length < 6) {
-        showError('password', 'Password must be at least 6 characters');
-        isValid = false;
-    }
-    
-    // Validate confirm password
-    if (!confirmPassword) {
-        showError('confirmPassword', 'Please confirm your password');
-        isValid = false;
-    } else if (password !== confirmPassword) {
-        showError('confirmPassword', 'Passwords do not match');
-        isValid = false;
-    }
-    
-    return isValid;
-}
-
-function showError(fieldId, message) {
-    const field = document.getElementById(fieldId);
-    if (field) {
-        field.classList.add('error');
-        const errorElement = field.parentElement.querySelector('.error-message');
-        if (errorElement) {
-            errorElement.textContent = message;
-            errorElement.classList.add('show');
-        }
-    }
-}
-
-function isValidEmail(email) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-}
-
-// Handle Login Form Submission
-function handleLoginSubmit(event) {
-    event.preventDefault();
-    
-    if (!validateLoginForm()) {
-        return;
-    }
-    
-    const email = document.getElementById('email').value.trim();
-    const password = document.getElementById('password').value;
-    
-    const formData = {
-        email: email,
-        password: password
-    };
-    
-    console.log("Login Form Data:", JSON.stringify(formData, null, 2));
-    
-    // In a real application, you would send this data to your backend
-    // For frontend-only implementation, create a mock session
-    const userSession = {
-        id: email, // Use email as ID for demo purposes
-        name: email.split('@')[0], // Use email prefix as name
-        email: email,
-        authProvider: 'email'
-    };
-    
-    if (setUserSession(userSession)) {
-        // Redirect to planner page
-        window.location.href = 'planner.html';
-    } else {
-        alert('Error storing session. Please try again.');
-    }
-}
-
-// Handle Signup Form Submission
-function handleSignupSubmit(event) {
-    event.preventDefault();
-    
-    if (!validateSignupForm()) {
-        return;
-    }
-    
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const password = document.getElementById('password').value;
-    
-    const formData = {
-        name: name,
-        email: email,
-        password: password
-    };
-    
-    console.log("Signup Form Data:", JSON.stringify(formData, null, 2));
-    
-    // In a real application, you would send this data to your backend
-    // For frontend-only implementation, create a mock session
-    const userSession = {
-        id: email, // Use email as ID for demo purposes
-        name: name,
-        email: email,
-        authProvider: 'email'
-    };
-    
-    if (setUserSession(userSession)) {
-        // Redirect to planner page
-        window.location.href = 'planner.html';
-    } else {
-        alert('Error storing session. Please try again.');
-    }
-}
-
-// Initialize event listeners when DOM is loaded
-document.addEventListener('DOMContentLoaded', function() {
-    // Login form
+// Login Form Handler
+function initLoginForm() {
     const loginForm = document.getElementById('loginForm');
+    const googleBtn = document.getElementById('googleLoginBtn');
+    
     if (loginForm) {
-        loginForm.addEventListener('submit', handleLoginSubmit);
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            let isValid = true;
+            
+            // Clear previous errors
+            clearError(emailInput);
+            clearError(passwordInput);
+            
+            // Validate email
+            if (!emailInput.value.trim()) {
+                showError(emailInput, 'Email is required');
+                isValid = false;
+            } else if (!validateEmail(emailInput.value.trim())) {
+                showError(emailInput, 'Please enter a valid email address');
+                isValid = false;
+            }
+            
+            // Validate password
+            if (!passwordInput.value) {
+                showError(passwordInput, 'Password is required');
+                isValid = false;
+            } else if (passwordInput.value.length < 6) {
+                showError(passwordInput, 'Password must be at least 6 characters');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                const formData = {
+                    email: emailInput.value.trim(),
+                    password: passwordInput.value
+                };
+                
+                console.log('Login Form Data:', JSON.stringify(formData, null, 2));
+                
+                // Here you would typically send the data to a backend
+                // For now, we just log it
+            }
+        });
     }
     
-    // Signup form
-    const signupForm = document.getElementById('signupForm');
-    if (signupForm) {
-        signupForm.addEventListener('submit', handleSignupSubmit);
-    }
-    
-    // Initialize Google Sign-In
-    // The Google Identity Services script loads asynchronously
-    // We'll try to initialize immediately, and if it fails, retry after a delay
-    function tryInitializeGoogleSignIn() {
-        if (typeof google !== 'undefined' && google.accounts && google.accounts.id) {
-            initializeGoogleSignIn();
-        } else {
-            // Retry after a short delay
-            setTimeout(tryInitializeGoogleSignIn, 100);
+    if (googleBtn) {
+        // Store original HTML
+        if (!originalGoogleLoginHTML) {
+            originalGoogleLoginHTML = googleBtn.innerHTML;
         }
+        
+        googleBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            googleBtn.disabled = true;
+            googleBtn.innerHTML = 'Connecting...';
+            
+            try {
+                const user = await handleGoogleAuth();
+                console.log('Login successful with Google:', user);
+            } catch (error) {
+                console.error('Google authentication error:', error);
+            } finally {
+                googleBtn.disabled = false;
+                googleBtn.innerHTML = originalGoogleLoginHTML;
+            }
+        });
+    }
+}
+
+// Signup Form Handler
+function initSignupForm() {
+    const signupForm = document.getElementById('signupForm');
+    const googleBtn = document.getElementById('googleSignupBtn');
+    
+    if (signupForm) {
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('signupEmail');
+            const passwordInput = document.getElementById('signupPassword');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            let isValid = true;
+            
+            // Clear previous errors
+            clearError(nameInput);
+            clearError(emailInput);
+            clearError(passwordInput);
+            clearError(confirmPasswordInput);
+            
+            // Validate name
+            if (!nameInput.value.trim()) {
+                showError(nameInput, 'Name is required');
+                isValid = false;
+            } else if (nameInput.value.trim().length < 2) {
+                showError(nameInput, 'Name must be at least 2 characters');
+                isValid = false;
+            }
+            
+            // Validate email
+            if (!emailInput.value.trim()) {
+                showError(emailInput, 'Email is required');
+                isValid = false;
+            } else if (!validateEmail(emailInput.value.trim())) {
+                showError(emailInput, 'Please enter a valid email address');
+                isValid = false;
+            }
+            
+            // Validate password
+            if (!passwordInput.value) {
+                showError(passwordInput, 'Password is required');
+                isValid = false;
+            } else if (passwordInput.value.length < 6) {
+                showError(passwordInput, 'Password must be at least 6 characters');
+                isValid = false;
+            }
+            
+            // Validate confirm password
+            if (!confirmPasswordInput.value) {
+                showError(confirmPasswordInput, 'Please confirm your password');
+                isValid = false;
+            } else if (passwordInput.value !== confirmPasswordInput.value) {
+                showError(confirmPasswordInput, 'Passwords do not match');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                const formData = {
+                    name: nameInput.value.trim(),
+                    email: emailInput.value.trim(),
+                    password: passwordInput.value
+                };
+                
+                console.log('Signup Form Data:', JSON.stringify(formData, null, 2));
+                
+                // Here you would typically send the data to a backend
+                // For now, we just log it
+            }
+        });
     }
     
-    // Start trying to initialize
-    tryInitializeGoogleSignIn();
+    if (googleBtn) {
+        // Store original HTML
+        if (!originalGoogleSignupHTML) {
+            originalGoogleSignupHTML = googleBtn.innerHTML;
+        }
+        
+        googleBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            googleBtn.disabled = true;
+            googleBtn.innerHTML = 'Connecting...';
+            
+            try {
+                const user = await handleGoogleAuth();
+                console.log('Signup successful with Google:', user);
+            } catch (error) {
+                console.error('Google authentication error:', error);
+            } finally {
+                googleBtn.disabled = false;
+                googleBtn.innerHTML = originalGoogleSignupHTML;
+            }
+        });
+    }
+}
+
+// Real-time validation
+function initRealTimeValidation() {
+    const inputs = document.querySelectorAll('input[type="email"], input[type="password"], input[type="text"]');
+    
+    inputs.forEach(input => {
+        input.addEventListener('blur', () => {
+            const value = input.value.trim();
+            
+            if (input.type === 'email' && value && !validateEmail(value)) {
+                showError(input, 'Please enter a valid email address');
+            } else if (input.required && !value) {
+                // Only show error on blur if field was touched
+                if (input.value.length > 0) {
+                    showError(input, 'This field is required');
+                }
+            } else {
+                clearError(input);
+            }
+        });
+        
+        input.addEventListener('input', () => {
+            if (input.classList.contains('error')) {
+                clearError(input);
+            }
+        });
+    });
+}
+
+// Initialize on DOM load
+document.addEventListener('DOMContentLoaded', () => {
+    initLoginForm();
+    initSignupForm();
+    initRealTimeValidation();
 });
 

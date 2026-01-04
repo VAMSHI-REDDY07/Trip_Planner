@@ -31,9 +31,17 @@ This guide will help you configure Google Sign-In for AgentVoyager.
 4. Give it a name (e.g., "AgentVoyager Web Client")
 5. Under **Authorized JavaScript origins**, add:
    - `http://localhost` (for local development)
-   - `http://localhost:8000` (if using a local server)
-   - `http://127.0.0.1` (alternative localhost)
+   - `http://localhost:8000` (if using a local server on port 8000)
+   - `http://localhost:3000` (if using a different port)
+   - `http://127.0.0.1:8000` (alternative localhost with port)
    - Your production domain when ready (e.g., `https://yourdomain.com`)
+   
+   **IMPORTANT**: The exact origin must match what you see in your browser's address bar. 
+   - If you're using `http://localhost:8000`, add exactly that
+   - If you're using `http://127.0.0.1:8000`, add exactly that
+   - Include the protocol (`http://` or `https://`)
+   - Include the port number if you're using one
+   
 6. Under **Authorized redirect URIs**, you can leave this empty for Google Identity Services (it doesn't use redirect URIs)
 7. Click **Create**
 8. Copy your **Client ID** (it will look like: `123456789-abcdefghijklmnop.apps.googleusercontent.com`)

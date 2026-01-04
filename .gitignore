@@ -5,3 +5,5 @@ venv/
 .DS_Store
 .vscode/
 *.log
+.env
+frontend/js/config.js

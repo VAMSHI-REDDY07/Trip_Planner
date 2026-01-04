@@ -24,12 +24,19 @@ Follow the detailed guide in `GOOGLE_SETUP.md` or:
 5. **Create OAuth 2.0 Client ID**:
    - Application type: Web application
    - Name: AgentVoyager
-   - Authorized JavaScript origins: 
-     - `http://localhost`
-     - `http://localhost:8000`
+   - **Authorized JavaScript origins** (IMPORTANT - must match your exact URL):
+     - `http://localhost:8000` (if using port 8000)
+     - `http://localhost:3000` (if using port 3000)
+     - `http://127.0.0.1:8000` (alternative)
+     - **Note**: The origin must EXACTLY match your browser URL including protocol and port!
    - Click Create
 6. **Copy your Client ID** (looks like: `123456789-abc...apps.googleusercontent.com`)
 7. **Paste it into `auth.js`** as shown above
+
+**Troubleshooting "origin not allowed" error:**
+- Check your browser's address bar for the exact URL
+- Add that EXACT origin (with http:// and port) to Google Cloud Console
+- Save and wait 2-3 minutes for changes to propagate
 
 ## Testing
 
