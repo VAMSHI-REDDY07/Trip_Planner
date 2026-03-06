@@ -1,0 +1,933 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Planner - AgentVoyager</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <style>
+        /* Planner-specific styles */
+        .planner-wrapper {
+            background: #f5f7fa;
+            min-height: 100vh;
+            padding: 3rem 1.5rem;
+        }
+
+        .planner-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .planner-header {
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .planner-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.5px;
+        }
+
+        .planner-header .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        #userInfo {
+            display: flex;
+            justify-content: flex-start;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: auto;
+        }
+
+        .planner-header .user-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 0.55rem 0.95rem 0.55rem 0.55rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+            max-width: min(92vw, 420px);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .planner-header .user-avatar {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6 0%, #22c55e 100%);
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+
+        .planner-header .user-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-width: 0;
+        }
+
+        .planner-header .user-name {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #f8fafc;
+            line-height: 1.15;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 300px;
+        }
+
+        .planner-header .user-role {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .planner-header .user-menu {
+            position: absolute;
+            top: calc(100% + 0.45rem);
+            left: 0;
+            min-width: 190px;
+            background: #ffffff;
+            border: 1px solid #dbe5f1;
+            border-radius: 12px;
+            box-shadow: 0 16px 30px rgba(15, 23, 42, 0.16);
+            padding: 0.35rem;
+            display: none;
+            z-index: 20;
+        }
+
+        .planner-header .user-menu.open {
+            display: block;
+        }
+
+        .planner-header .user-menu-item {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: #0f172a;
+            text-align: left;
+            border-radius: 8px;
+            padding: 0.58rem 0.65rem;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .planner-header .user-menu-item:hover {
+            background: #f1f5f9;
+        }
+
+        .planner-header .user-menu-item.danger {
+            color: #b91c1c;
+        }
+
+        .planner-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        /* Form Panel */
+        .form-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e9f0;
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .form-panel h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.75rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 1.5px solid #e5e9f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.25s ease;
+            font-family: inherit;
+            background: #fafbfc;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+        }
+
+        .form-group input::placeholder {
+            color: #9ca3af;
+        }
+
+        .date-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .date-field-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-helper {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+
+        .submit-section {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e9f0;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .status-message {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: var(--success-color);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            color: #1e3a8a;
+        }
+
+        .loading-progress {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            width: 100%;
+        }
+
+        .loading-title {
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: #1e3a8a;
+        }
+
+        .loading-stages {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 0.25rem;
+            font-size: 0.84rem;
+        }
+
+        .loading-stages li {
+            color: #64748b;
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .loading-stages li::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            position: absolute;
+            left: 0;
+            top: 0.42rem;
+        }
+
+        .loading-stages li.active {
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+
+        .loading-stages li.active::before {
+            background: #2563eb;
+        }
+
+        .loading-stages li.done {
+            color: #0f766e;
+        }
+
+        .loading-stages li.done::before {
+            background: #0f766e;
+        }
+
+        /* Results Panel */
+        .results-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e9f0;
+            margin-top: 2rem;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .results-empty {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .results-empty svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 1.5rem;
+            opacity: 0.3;
+        }
+
+        .results-empty p {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .results-empty .hint {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Itinerary Styles */
+        .itinerary-header {
+            border-bottom: 2px solid #e5e9f0;
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .itinerary-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .itinerary-meta {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            flex-wrap: wrap;
+        }
+
+        .itinerary-days {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .itinerary-day {
+            background: linear-gradient(to right, #f0f7ff, white);
+            border-left: 5px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            transition: all 0.3s ease;
+            border: 1px solid #e5e9f0;
+        }
+
+        .itinerary-day:hover {
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.1);
+            transform: translateX(4px);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .day-date {
+            font-weight: 800;
+            color: var(--primary-color);
+            font-size: 1.15rem;
+        }
+
+        .day-summary {
+            color: var(--text-primary);
+            font-weight: 700;
+            flex: 1;
+        }
+
+        .day-weather {
+            display: inline-block;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            border: 1.5px solid #e5e9f0;
+            font-weight: 600;
+        }
+
+        .day-activities {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .day-activities li {
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            padding-left: 2.5rem;
+            position: relative;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            border: 1px solid #e5e9f0;
+        }
+
+        .day-activities li::before {
+            content: "\2192";
+            position: absolute;
+            left: 1rem;
+            top: 1rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .activity-time {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .activity-title {
+            color: var(--text-primary);
+            margin-left: 0.5rem;
+        }
+
+        /* Download section */
+        .actions-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e9f0;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 1rem 1.75rem;
+            border-radius: 12px;
+            border: 2px solid var(--primary-color);
+            background: white;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .action-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .action-btn.primary {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .action-btn.primary:hover {
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+        }
+
+        /* Spinner */
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(37, 99, 235, 0.2);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .planner-header h1 {
+                font-size: 2.25rem;
+            }
+
+            #userInfo {
+                position: static;
+                justify-content: center;
+                margin-bottom: 1rem;
+            }
+
+            .form-panel {
+                padding: 2rem;
+            }
+
+            .results-panel {
+                padding: 2rem;
+            }
+
+            .date-inputs {
+                grid-template-columns: 1fr;
+            }
+
+            .itinerary-meta {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+/* ===============================
+   PREMIUM REPORT STYLING
+================================= */
+
+.ai-report-block {
+    margin-top: 2rem;
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+    line-height: 1.8;
+    font-size: 0.97rem;
+    color: #1f2937;
+    max-height: 700px;
+    overflow-y: auto;
+}
+
+/* Section Titles */
+.ai-report-block h1 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: #111827;
+}
+
+.ai-report-block h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e5e7eb;
+    color: #2563eb;
+}
+
+.ai-report-block h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: #1e40af;
+}
+
+/* Lists */
+.ai-report-block ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.ai-report-block li {
+    margin-bottom: 0.6rem;
+}
+
+/* Day Sections */
+.day-section {
+    background: linear-gradient(to right, #f0f7ff, #ffffff);
+    border-left: 5px solid #2563eb;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-top: 1.5rem;
+}
+
+/* Highlight box */
+.highlight-box {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+}
+
+/* Tables */
+.ai-report-block table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.ai-report-block th {
+    background: #2563eb;
+    color: white;
+    padding: 0.8rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+.ai-report-block td {
+    padding: 0.8rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.ai-report-block tr:nth-child(even) {
+    background: #f3f4f6;
+}
+
+/* Itinerary Header Card */
+.itinerary-header {
+    background: linear-gradient(135deg,#2563eb,#1e40af);
+    color: white;
+    padding: 2rem;
+    border-radius: 18px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(37,99,235,0.3);
+}
+
+.itinerary-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.itinerary-meta span {
+    margin-right: 1.5rem;
+    font-size: 0.95rem;
+}
+
+/* Smooth Scroll */
+.ai-report-block::-webkit-scrollbar {
+    width: 8px;
+}
+
+.ai-report-block::-webkit-scrollbar-thumb {
+    background: #2563eb;
+    border-radius: 6px;
+}
+        .small { font-size: 0.85rem; color: var(--text-secondary); }
+
+        .videos-section {
+            margin-top: 2rem;
+            border-top: 1px solid #e5e9f0;
+            padding-top: 1.5rem;
+        }
+
+        .videos-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .video-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .video-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .video-links a:hover {
+            text-decoration: underline;
+        }
+
+        .gallery-section {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e9f0;
+        }
+
+        .gallery-section h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .gallery-category {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin: 1rem 0 0.75rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-card {
+            background: #ffffff;
+            border: 1px solid #e5e9f0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+            background: #f3f4f6;
+        }
+
+        .gallery-body {
+            padding: 0.75rem 0.85rem 0.9rem;
+        }
+
+        .gallery-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
+        }
+
+        .gallery-subtitle {
+            font-size: 0.83rem;
+            color: var(--text-secondary);
+            line-height: 1.35;
+            margin-bottom: 0.4rem;
+            min-height: 2.2em;
+        }
+
+        .gallery-rating {
+            font-size: 0.8rem;
+            color: #0f766e;
+            font-weight: 600;
+        }
+
+        .form-panel {
+            background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+            border: 1px solid #dbe5f1;
+            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+        }
+
+        .form-intro {
+            background: linear-gradient(135deg, #eff6ff 0%, #f8fbff 100%);
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .form-intro p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #1e3a8a;
+            line-height: 1.45;
+        }
+
+        .form-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group input {
+            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+        }
+
+        @media (max-width: 900px) {
+            .form-two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="planner-wrapper">
+        <div class="planner-container">
+            <!-- Header Section -->
+            <div class="planner-header">
+                <h1>Plan Your Adventure</h1>
+                <p class="subtitle">Create a personalized itinerary powered by AI agents</p>
+                <div id="userInfo"></div>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="planner-grid">
+                <!-- Form Panel -->
+                <div class="form-panel">
+                    <h3>Trip Details</h3>
+                    <form id="plannerForm">
+                        <div class="form-intro">
+                            <p>Tell us your travel basics and we will generate a complete plan with weather, places, food, hotels, videos, and image gallery.</p>
+                        </div>
+
+                        <div class="form-two-col">
+                            <div class="form-group">
+                                <label for="source">Departure Point</label>
+                                <input id="source" name="source" placeholder="City, country, or airport code" required />
+                                <div class="form-helper">Where are you traveling from?</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="destination">Destination</label>
+                                <input id="destination" name="destination" placeholder="Enter your destination city" required />
+                                <div class="form-helper">Where would you like to go?</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Travel Dates</label>
+                            <div class="date-inputs">
+                                <div>
+                                    <label for="startDate" class="date-field-label">Start Date (Departure)</label>
+                                    <input type="date" id="startDate" name="startDate" required />
+                                </div>
+                                <div>
+                                    <label for="endDate" class="date-field-label">End Date (Return)</label>
+                                    <input type="date" id="endDate" name="endDate" required />
+                                </div>
+                            </div>
+                            <div class="form-helper">Start Date is when your trip begins. End Date is your return date.</div>
+                        </div>
+
+                        <div class="form-two-col">
+                            <div class="form-group">
+                                <label for="travelers">Number of People</label>
+                                <input id="travelers" name="travelers" type="number" min="1" step="1" value="1" required />
+                                <div class="form-helper">Total travelers in this trip</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="budget">Budget (Optional)</label>
+                                <input id="budget" name="budget" type="number" placeholder="Enter your budget in rupees" />
+                                <div class="form-helper">Approximate total budget for your trip</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interests">Interests</label>
+                            <input id="interests" name="interests" placeholder="e.g. museums, hiking, food, beaches" />
+                            <div class="form-helper">Comma separated interests (optional)</div>
+                        </div>
+
+                        <div class="submit-section">
+                            <button class="submit-btn" id="generateBtn" type="submit">
+                                <span>Generate Smart Itinerary</span>
+                            </button>
+                            <div id="status" class="status-message" style="display:none;"></div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Results Panel -->
+                <div class="results-panel">
+                    <div id="resultsEmpty" class="results-empty" style="display:none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <p>Ready to plan?</p>
+                        <div class="hint">Fill in your trip details and generate an itinerary</div>
+                    </div>
+                    <div id="itineraryContainer" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/planner.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/page-nav.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>
+

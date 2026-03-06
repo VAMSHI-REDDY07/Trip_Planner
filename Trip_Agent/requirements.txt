@@ -1,0 +1,8 @@
+﻿python-dotenv
+google-generativeai
+requests
+reportlab
+matplotlib
+feedparser
+google-api-python-client
+youtube-transcript-api==0.6.0

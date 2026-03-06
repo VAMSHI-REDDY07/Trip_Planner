@@ -1,0 +1,17 @@
+.env
+server/.env
+Trip_Agent/.env
+server/node_modules/
+Trip_Agent/.venv/
+**/__pycache__/
+*.pyc
+Trip_Agent/Results/
+server/*_travel_report_*.txt
+Trip_Agent/.idea/
+Trip_Agent/.idea.zip
+Trip_Agent/agents/Orchestration/*.pdf
+Trip_Agent/agents/weather/*.pdf
+Trip_Agent/**/Results/
+Trip_Agent/**/*_travel_report*.txt
+Trip_Agent/**/*Weather_Report*.pdf
+jjjjjjjjjjj.txt

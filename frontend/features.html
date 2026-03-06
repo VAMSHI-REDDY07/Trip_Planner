@@ -1,0 +1,272 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - AgentVoyager</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <style>
+        .feature-detail {
+            padding: 4rem 2rem;
+        }
+
+        .feature-detail:nth-child(even) {
+            background: var(--bg-color);
+        }
+
+        .feature-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-content.reverse {
+            direction: rtl;
+        }
+
+        .feature-content.reverse > * {
+            direction: ltr;
+        }
+
+        .feature-image {
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            font-size: 5rem;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .feature-text p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .feature-list li:before {
+            content: "\2713";
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .feature-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">AgentVoyager</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html">Plan Trip</a></li>
+                <li class="nav-user">
+                    <span id="navUserInfo" class="nav-user-info" style="display: none;"></span>
+                    <a href="login.html" class="btn-nav btn-nav-secondary" id="navLoginBtn">Login</a>
+                    <a href="signup.html" class="btn-nav btn-nav-primary" id="navSignupBtn">Sign Up</a>
+                    <a href="dashboard.html" class="btn-nav btn-nav-secondary" id="navDashboardBtn" style="display: none;">Dashboard</a>
+                    <button class="btn-nav btn-nav-secondary" id="navLogoutBtn" style="display: none;" onclick="logout()">Logout</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container">
+                <h1>Powerful Features</h1>
+                <p>Everything you need to plan the perfect trip</p>
+            </div>
+        </section>
+
+        <!-- Feature Details -->
+        <section class="feature-detail">
+            <div class="feature-content">
+                <div class="feature-image">&#x1F326;&#xFE0F;</div>
+                <div class="feature-text">
+                    <h3>Weather Intelligence</h3>
+                    <p>Get comprehensive weather forecasts for your travel dates with detailed analysis and recommendations.</p>
+                    <ul class="feature-list">
+                        <li>Day-by-day temperature forecasts</li>
+                        <li>Weather condition analysis</li>
+                        <li>Best days for outdoor activities</li>
+                        <li>PDF weather reports</li>
+                        <li>Visual temperature graphs</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-detail">
+            <div class="feature-content reverse">
+                <div class="feature-image">&#x1F5FA;&#xFE0F;</div>
+                <div class="feature-text">
+                    <h3>Smart Itinerary Planning</h3>
+                    <p>AI-powered itinerary generation that considers your preferences, budget, and travel style.</p>
+                    <ul class="feature-list">
+                        <li>Personalized day-by-day plans</li>
+                        <li>Budget-conscious suggestions</li>
+                        <li>Interest-based recommendations</li>
+                        <li>Optimized activity scheduling</li>
+                        <li>Export to PDF or JSON</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-detail">
+            <div class="feature-content">
+                <div class="feature-image">&#x1F3AC;</div>
+                <div class="feature-text">
+                    <h3>Video Insights</h3>
+                    <p>Automatically find and analyze relevant YouTube travel videos to enhance your planning.</p>
+                    <ul class="feature-list">
+                        <li>Automatic video discovery</li>
+                        <li>Transcript analysis</li>
+                        <li>Traveler insights extraction</li>
+                        <li>Video recommendations</li>
+                        <li>Summarized insights</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-detail">
+            <div class="feature-content reverse">
+                <div class="feature-image">&#x1F4F0;</div>
+                <div class="feature-text">
+                    <h3>Safety & News</h3>
+                    <p>Stay informed with real-time safety advisories and travel news for your destination.</p>
+                    <ul class="feature-list">
+                        <li>Real-time news monitoring</li>
+                        <li>Safety risk assessment</li>
+                        <li>Travel advisories</li>
+                        <li>Local alerts</li>
+                        <li>Practical safety tips</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-detail">
+            <div class="feature-content">
+                <div class="feature-image">&#x1F37D;&#xFE0F;</div>
+                <div class="feature-text">
+                    <h3>Food & Accommodation</h3>
+                    <p>Discover the best restaurants and hotels near your planned activities.</p>
+                    <ul class="feature-list">
+                        <li>Restaurant recommendations</li>
+                        <li>Hotel suggestions</li>
+                        <li>Price level indicators</li>
+                        <li>Ratings and reviews</li>
+                        <li>Location-based search</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-detail">
+            <div class="feature-content reverse">
+                <div class="feature-image">&#x1F68C;</div>
+                <div class="feature-text">
+                    <h3>Transportation Planning</h3>
+                    <p>Get detailed transport options with fare estimates and route information.</p>
+                    <ul class="feature-list">
+                        <li>Multiple transport modes</li>
+                        <li>Fare estimates</li>
+                        <li>Route optimization</li>
+                        <li>Distance calculations</li>
+                        <li>Duration estimates</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <div class="container">
+                <h2>Ready to Experience These Features?</h2>
+                <p>Start planning your trip today</p>
+                <a href="login.html" class="btn-hero btn-hero-primary">Start Planning</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AgentVoyager</h3>
+                <p>AI-Driven Intelligent Travel Planning</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="login.html">Plan Trip</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Account</h3>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="mailto:support@agentvoyager.com">Support</a></li>
+                    <li><a href="about.html#contact">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AgentVoyager. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/nav.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>
+

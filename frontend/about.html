@@ -1,0 +1,347 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - AgentVoyager</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <style>
+        .about-hero {
+            padding: 4rem 2rem;
+            background: var(--card-bg);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .mission-vision {
+            padding: 4rem 2rem;
+            background: var(--bg-color);
+        }
+
+        .mission-vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .mission-card, .vision-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .mission-card h2, .vision-card h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .team {
+            padding: 4rem 2rem;
+            background: var(--card-bg);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-color);
+            border-radius: 12px;
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .contact-section {
+            padding: 4rem 2rem;
+            background: var(--bg-color);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .support-contact {
+            max-width: 600px;
+            margin: 0 auto 1.25rem;
+            background: #ffffff;
+            border: 1px solid #dbeafe;
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+            color: #1e3a8a;
+        }
+
+        .support-contact p {
+            margin: 0.2rem 0;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">AgentVoyager</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="login.html">Plan Trip</a></li>
+                <li class="nav-user">
+                    <span id="navUserInfo" class="nav-user-info" style="display: none;"></span>
+                    <a href="login.html" class="btn-nav btn-nav-secondary" id="navLoginBtn">Login</a>
+                    <a href="signup.html" class="btn-nav btn-nav-primary" id="navSignupBtn">Sign Up</a>
+                    <a href="dashboard.html" class="btn-nav btn-nav-secondary" id="navDashboardBtn" style="display: none;">Dashboard</a>
+                    <button class="btn-nav btn-nav-secondary" id="navLogoutBtn" style="display: none;" onclick="logout()">Logout</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- About Hero -->
+        <section class="about-hero">
+            <div class="about-content">
+                <h1>About AgentVoyager</h1>
+                <p>We're revolutionizing travel planning by combining artificial intelligence with comprehensive data analysis to create the perfect travel experience for every traveler.</p>
+            </div>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section class="mission-vision">
+            <div class="container">
+                <div class="mission-vision-grid">
+                    <div class="mission-card">
+                        <h2>Our Mission</h2>
+                        <p>To make travel planning effortless and intelligent by leveraging AI to provide personalized, comprehensive, and reliable travel itineraries that save time and enhance the travel experience.</p>
+                    </div>
+                    <div class="vision-card">
+                        <h2>Our Vision</h2>
+                        <p>To become the world's most trusted AI-powered travel planning platform, helping millions of travelers discover and plan their perfect trips with confidence and ease.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology -->
+        <section class="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Powered by Advanced AI</h2>
+                    <p>Our platform uses cutting-edge technology to deliver exceptional results</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">&#x1F916;</div>
+                        <h3>AI Agents</h3>
+                        <p>Specialized AI agents handle weather, travel guides, video analysis, and safety reports</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">&#x1F310;</div>
+                        <h3>Real-time Data</h3>
+                        <p>Integration with multiple APIs for live weather, maps, news, and video data</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">&#x1F4CA;</div>
+                        <h3>Data Analysis</h3>
+                        <p>Advanced algorithms analyze and combine data from multiple sources</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">&#x1F512;</div>
+                        <h3>Secure & Private</h3>
+                        <p>Your data is protected with industry-standard security measures</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team -->
+        <section class="team">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Built with Passion</h2>
+                    <p>The team behind AgentVoyager</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-avatar">&#x1F468;&#x200D;&#x1F4BB;</div>
+                        <h3>VAMSHI REDDY</h3>
+                        <p>Developer</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">&#x1F468;&#x200D;&#x1F4BB;</div>
+                        <h3>SEEMALA DILEEP</h3>
+                        <p>Developer</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">&#x1F52C;</div>
+                        <h3>MAMIDI ARYAN REDDY</h3>
+                        <p>R&amp;D</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">&#x1F91D;</div>
+                        <h3>SAI SAATHVIK </h3>
+                        <p>External affairs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="contact-section" id="contact">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Get in Touch</h2>
+                    <p>Have questions or feedback? We'd love to hear from you</p>
+                </div>
+                <div class="support-contact">
+                    <p><strong>For help:</strong> vamshivarunreddy07@gmail.com</p>
+                    <p><strong>Phone:</strong> +91 7670960005</p>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="contactName">Name</label>
+                        <input type="text" id="contactName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email</label>
+                        <input type="email" id="contactEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AgentVoyager</h3>
+                <p>AI-Driven Intelligent Travel Planning</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="planner.html">Plan Trip</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Account</h3>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="mailto:support@agentvoyager.com">Support</a></li>
+                    <li><a href="about.html#contact">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AgentVoyager. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/nav.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script>
+        document.querySelector('.contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
+

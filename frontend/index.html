@@ -1,0 +1,300 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentVoyager - AI-Driven Intelligent Travel Planning</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <style>
+        .how-it-works {
+            padding: 5rem 2rem;
+            background: var(--bg-color);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .testimonials {
+            padding: 5rem 2rem;
+            background: var(--card-bg);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial {
+            padding: 2rem;
+            background: var(--bg-color);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .cta-section {
+            padding: 5rem 2rem;
+            background: var(--gradient-primary);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">AgentVoyager</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html">Plan Trip</a></li>
+                <li class="nav-user">
+                    <span id="navUserInfo" class="nav-user-info" style="display: none;"></span>
+                    <a href="login.html" class="btn-nav btn-nav-secondary" id="navLoginBtn">Login</a>
+                    <a href="signup.html" class="btn-nav btn-nav-primary" id="navSignupBtn">Sign Up</a>
+                    <a href="dashboard.html" class="btn-nav btn-nav-secondary" id="navDashboardBtn" style="display: none;">Dashboard</a>
+                    <button class="btn-nav btn-nav-secondary" id="navLogoutBtn" style="display: none;" onclick="logout()">Logout</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Plan Your Perfect Trip with AI</h1>
+                <p>AgentVoyager uses advanced AI to create personalized travel itineraries, analyze weather patterns, find the best attractions, and ensure your safety - all in one place.</p>
+                <div class="hero-buttons">
+                    <a href="planner.html" class="btn-hero btn-hero-primary">Start Planning</a>
+                    <a href="features.html" class="btn-hero btn-hero-secondary">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why Choose AgentVoyager?</h2>
+                    <p>Everything you need for the perfect trip, powered by artificial intelligence</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">&#x1F326;&#xFE0F;</div>
+                        <h3>Weather Intelligence</h3>
+                        <p>Get detailed weather forecasts and recommendations for the best days to visit outdoor attractions.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">&#x1F5FA;&#xFE0F;</div>
+                        <h3>Smart Itinerary</h3>
+                        <p>AI-generated day-by-day plans tailored to your interests, budget, and travel preferences.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">&#x1F3AC;</div>
+                        <h3>Video Insights</h3>
+                        <p>Automatically find and analyze relevant YouTube travel videos to enhance your planning.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">&#x1F4F0;</div>
+                        <h3>Safety Reports</h3>
+                        <p>Stay informed with real-time safety advisories and travel news for your destination.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">&#x1F37D;&#xFE0F;</div>
+                        <h3>Food & Hotels</h3>
+                        <p>Discover the best restaurants and accommodation options near your planned activities.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">&#x1F68C;</div>
+                        <h3>Transportation</h3>
+                        <p>Get detailed transport options with fare estimates and route information.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works">
+            <div class="container">
+                <div class="section-header">
+                    <h2>How It Works</h2>
+                    <p>Planning your trip is simple and fast</p>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Enter Your Details</h3>
+                        <p>Tell us your destination, travel dates, budget, and interests</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>AI Analysis</h3>
+                        <p>Our AI agents gather weather data, attractions, videos, and safety information</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Get Your Itinerary</h3>
+                        <p>Receive a comprehensive, personalized travel plan ready to use</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <h2>What Travelers Say</h2>
+                    <p>Join thousands of satisfied travelers</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial">
+                        <p class="testimonial-text">"AgentVoyager saved me hours of research. The itinerary was perfect and included everything I needed!"</p>
+                        <p class="testimonial-author">- Sarah M., Travel Enthusiast</p>
+                    </div>
+                    <div class="testimonial">
+                        <p class="testimonial-text">"The weather forecasts helped me plan outdoor activities perfectly. Highly recommend!"</p>
+                        <p class="testimonial-author">- John D., Adventure Seeker</p>
+                    </div>
+                    <div class="testimonial">
+                        <p class="testimonial-text">"Best travel planning tool I've used. The AI really understands what I'm looking for."</p>
+                        <p class="testimonial-author">- Emily R., Frequent Traveler</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <h2>Ready to Plan Your Next Adventure?</h2>
+                <p>Start creating your personalized itinerary today</p>
+                <a href="planner.html" class="btn-hero btn-hero-primary">Get Started Free</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AgentVoyager</h3>
+                <p>AI-Driven Intelligent Travel Planning</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="planner.html">Plan Trip</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Account</h3>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="mailto:support@agentvoyager.com">Support</a></li>
+                    <li><a href="about.html#contact">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AgentVoyager. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/nav.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script>
+        // Check authentication status on page load
+        function checkAuthenticationStatus() {
+            const authRaw = localStorage.getItem('av_auth');
+            let user = null;
+            try {
+                user = authRaw ? JSON.parse(authRaw).user : null;
+            } catch (e) {
+                user = null;
+            }
+            const isAuthenticated = !!user;
+            
+            // Get all "Start Planning" and "Get Started" buttons
+            const startPlanningButtons = document.querySelectorAll('a[href="planner.html"]');
+            
+            if (!isAuthenticated || !user) {
+                // User is not authenticated - redirect to login on button click
+                startPlanningButtons.forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        window.location.href = 'login.html';
+                    });
+                });
+            }
+        }
+        
+        // Run check when page loads
+        document.addEventListener('DOMContentLoaded', checkAuthenticationStatus);
+    </script>
+</body>
+</html>
+
+
+

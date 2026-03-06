@@ -1,4 +1,4 @@
-// Google SVG Icon (for inline use)
+﻿// Google SVG Icon (for inline use)
 const GOOGLE_ICON_SVG = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
     <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
     <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -37,22 +37,41 @@ function validateEmail(email) {
     return re.test(email);
 }
 
-// Mock Google Authentication
-function handleGoogleAuth() {
-    const mockGoogleUser = {
-        provider: "google",
-        name: "Demo User",
-        email: "demo@gmail.com"
-    };
-    
-    console.log('Google Authentication (Mock):', JSON.stringify(mockGoogleUser, null, 2));
-    
-    // Simulate authentication delay
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            resolve(mockGoogleUser);
-        }, 500);
-    });
+// Real Google OAuth integration (front-end portion)
+// Configure your backend origin if different. During development the backend runs on http://localhost:8000 by default.
+const API_BASE = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+    ? window.location.origin
+    : 'http://localhost:8000';
+
+// When the backend finishes the OAuth flow it will redirect back to the frontend
+// with an `auth` query parameter containing a URL-safe base64-encoded JSON payload.
+// This function checks for that parameter, decodes and stores it in localStorage.
+function handleAuthCallbackOnLoad() {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const authPayload = params.get('auth');
+        if (!authPayload) return;
+
+        // base64 decode (server uses standard base64)
+        const json = atob(authPayload);
+        const data = JSON.parse(json);
+
+        // Store auth result (simple storage for demo). In production store securely.
+        localStorage.setItem('av_auth', JSON.stringify(data));
+        localStorage.setItem('av_user', JSON.stringify(data.user || {}));
+        localStorage.setItem('av_authenticated', 'true');
+
+        // Remove auth param from URL and redirect to planner
+        params.delete('auth');
+        const cleanUrl = window.location.pathname + (params.toString() ? ('?' + params.toString()) : '');
+        window.history.replaceState({}, document.title, cleanUrl);
+
+        // Redirect user to planner (change if you prefer another landing)
+        window.location.href = 'planner.html';
+    } catch (err) {
+        // If anything fails, just continue silently
+        console.error('Failed to parse auth callback:', err);
+    }
 }
 
 // Login Form Handler
@@ -95,11 +114,19 @@ function initLoginForm() {
                     email: emailInput.value.trim(),
                     password: passwordInput.value
                 };
-                
-                console.log('Login Form Data:', JSON.stringify(formData, null, 2));
-                
-                // Here you would typically send the data to a backend
-                // For now, we just log it
+
+                // Demo mode: accept any validated email/password.
+                const demoAuth = {
+                    user: {
+                        email: formData.email,
+                        name: formData.email.split('@')[0]
+                    },
+                    mode: 'demo-email-password'
+                };
+                localStorage.setItem('av_auth', JSON.stringify(demoAuth));
+                localStorage.setItem('av_user', JSON.stringify(demoAuth.user));
+                localStorage.setItem('av_authenticated', 'true');
+                window.location.href = 'planner.html';
             }
         });
     }
@@ -109,22 +136,11 @@ function initLoginForm() {
         if (!originalGoogleLoginHTML) {
             originalGoogleLoginHTML = googleBtn.innerHTML;
         }
-        
-        googleBtn.addEventListener('click', async (e) => {
-            e.preventDefault();
-            googleBtn.disabled = true;
-            googleBtn.innerHTML = 'Connecting...';
-            
-            try {
-                const user = await handleGoogleAuth();
-                console.log('Login successful with Google:', user);
-            } catch (error) {
-                console.error('Google authentication error:', error);
-            } finally {
-                googleBtn.disabled = false;
-                googleBtn.innerHTML = originalGoogleLoginHTML;
-            }
-        });
+            googleBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                // Redirect to backend to start OAuth flow
+                window.location.href = API_BASE + '/auth/google';
+            });
     }
 }
 
@@ -191,11 +207,19 @@ function initSignupForm() {
                     email: emailInput.value.trim(),
                     password: passwordInput.value
                 };
-                
-                console.log('Signup Form Data:', JSON.stringify(formData, null, 2));
-                
-                // Here you would typically send the data to a backend
-                // For now, we just log it
+
+                // Demo mode: create a local session directly.
+                const demoAuth = {
+                    user: {
+                        name: formData.name,
+                        email: formData.email
+                    },
+                    mode: 'demo-signup'
+                };
+                localStorage.setItem('av_auth', JSON.stringify(demoAuth));
+                localStorage.setItem('av_user', JSON.stringify(demoAuth.user));
+                localStorage.setItem('av_authenticated', 'true');
+                window.location.href = 'planner.html';
             }
         });
     }
@@ -206,21 +230,11 @@ function initSignupForm() {
             originalGoogleSignupHTML = googleBtn.innerHTML;
         }
         
-        googleBtn.addEventListener('click', async (e) => {
-            e.preventDefault();
-            googleBtn.disabled = true;
-            googleBtn.innerHTML = 'Connecting...';
-            
-            try {
-                const user = await handleGoogleAuth();
-                console.log('Signup successful with Google:', user);
-            } catch (error) {
-                console.error('Google authentication error:', error);
-            } finally {
-                googleBtn.disabled = false;
-                googleBtn.innerHTML = originalGoogleSignupHTML;
-            }
-        });
+            googleBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                // Redirect to backend to start OAuth flow
+                window.location.href = API_BASE + '/auth/google';
+            });
     }
 }
 
@@ -254,8 +268,12 @@ function initRealTimeValidation() {
 
 // Initialize on DOM load
 document.addEventListener('DOMContentLoaded', () => {
+    // Handle OAuth redirect payload if present
+    handleAuthCallbackOnLoad();
+
     initLoginForm();
     initSignupForm();
     initRealTimeValidation();
 });
+
 

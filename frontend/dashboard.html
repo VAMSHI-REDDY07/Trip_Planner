@@ -1,0 +1,277 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AgentVoyager</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <style>
+        .dashboard-hero {
+            padding: 3rem 2rem;
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .dashboard-content {
+            padding: 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: var(--text-secondary);
+        }
+
+        .recent-trips {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            margin-top: 2rem;
+        }
+
+        .trip-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .trip-item:last-child {
+            border-bottom: none;
+        }
+
+        .trip-info h4 {
+            margin-bottom: 0.25rem;
+        }
+
+        .trip-info p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">AgentVoyager</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html">Plan Trip</a></li>
+                <li class="nav-user">
+                    <span id="navUserInfo" class="nav-user-info" style="display: none;"></span>
+                    <a href="login.html" class="btn-nav btn-nav-secondary" id="navLoginBtn">Login</a>
+                    <a href="signup.html" class="btn-nav btn-nav-primary" id="navSignupBtn">Sign Up</a>
+                    <button class="btn-nav btn-nav-secondary" id="navLogoutBtn" style="display: none;" onclick="logout()">Logout</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="dashboard-hero">
+            <div class="container">
+                <h1>Welcome to Your Dashboard</h1>
+                <p id="userWelcome">Manage your trips and travel plans</p>
+            </div>
+        </section>
+
+        <section class="dashboard-content">
+            <div class="container">
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <h3 id="totalTrips">0</h3>
+                        <p>Total Trips Planned</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="savedItineraries">0</h3>
+                        <p>Saved Itineraries</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="favoriteDestinations">0</h3>
+                        <p>Favorite Destinations</p>
+                    </div>
+                </div>
+
+                <div class="recent-trips">
+                    <h2 style="margin-bottom: 1.5rem;">Recent Trips</h2>
+                    <div id="tripsList">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">&#x2708;&#xFE0F;</div>
+                            <h3>No trips yet</h3>
+                            <p>Start planning your first trip to see it here</p>
+                            <a href="planner.html" class="btn-primary" style="margin-top: 1rem;">Plan Your First Trip</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-trips" style="margin-top: 2rem;">
+                    <h2 style="margin-bottom: 1.5rem;">Quick Actions</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <a href="planner.html" class="btn-primary" style="text-align: center;">Plan New Trip</a>
+                        <a href="features.html" class="btn-secondary" style="text-align: center;">Explore Features</a>
+                        <a href="about.html" class="btn-secondary" style="text-align: center;">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AgentVoyager</h3>
+                <p>AI-Driven Intelligent Travel Planning</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="planner.html">Plan Trip</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Account</h3>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="mailto:support@agentvoyager.com">Support</a></li>
+                    <li><a href="about.html#contact">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AgentVoyager. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/nav.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script>
+        // Load user info and trips
+        async function loadDashboard() {
+            const userWelcome = document.getElementById('userWelcome');
+            const navUserInfo = document.getElementById('navUserInfo');
+            
+            // Get user info
+            try {
+                const authRaw = localStorage.getItem('av_auth');
+                const authHeader = authRaw ? btoa(authRaw) : '';
+                const response = await fetch(`${window.location.origin}/api/v1/session`, {
+                    credentials: 'include',
+                    headers: authHeader ? { 'x-av-auth': authHeader } : {}
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.user) {
+                        const name = data.user.name || data.user.email || 'Traveler';
+                        userWelcome.textContent = `Welcome back, ${name.split(' ')[0]}! Manage your trips and travel plans`;
+                        return;
+                    }
+                }
+                throw new Error('No active server-side session');
+            } catch (e) {
+                // Check localStorage
+                const authData = localStorage.getItem('av_auth');
+                if (authData) {
+                    try {
+                        const auth = JSON.parse(authData);
+                        const user = auth.user || {};
+                        const name = user.name || user.email || 'Traveler';
+                        userWelcome.textContent = `Welcome back, ${name.split(' ')[0]}! Manage your trips and travel plans`;
+                    } catch (e) {
+                        // Invalid data
+                    }
+                }
+            }
+
+            // Load saved trips from localStorage (in real app, this would come from backend)
+            const savedTrips = JSON.parse(localStorage.getItem('savedTrips') || '[]');
+            displayTrips(savedTrips);
+            
+            // Update stats
+            document.getElementById('totalTrips').textContent = savedTrips.length;
+            document.getElementById('savedItineraries').textContent = savedTrips.length;
+        }
+
+        function displayTrips(trips) {
+            const tripsList = document.getElementById('tripsList');
+            
+            if (trips.length === 0) {
+                tripsList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">&#x2708;&#xFE0F;</div>
+                        <h3>No trips yet</h3>
+                        <p>Start planning your first trip to see it here</p>
+                        <a href="planner.html" class="btn-primary" style="margin-top: 1rem;">Plan Your First Trip</a>
+                    </div>
+                `;
+                return;
+            }
+
+            tripsList.innerHTML = trips.map(trip => `
+                <div class="trip-item">
+                    <div class="trip-info">
+                        <h4>${trip.destination || 'Unknown Destination'}</h4>
+                        <p>${trip.start_date || ''} to ${trip.end_date || ''}</p>
+                    </div>
+                    <a href="planner.html" class="btn-secondary">View Details</a>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDashboard();
+        });
+    </script>
+</body>
+</html>
+
+
+

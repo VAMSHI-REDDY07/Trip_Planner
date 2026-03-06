@@ -281,3 +281,42 @@ body {
     }
 }
 
+.quick-nav {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1200;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.quick-nav-btn {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.quick-nav-btn:hover {
+    transform: translateY(-1px);
+}
+
+.quick-nav-back {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--text-primary);
+}
+
+.quick-nav-home {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+}
+
+.quick-nav-home:hover {
+    background: #1e293b;
+    border-color: #1e293b;
+}
+
